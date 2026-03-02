@@ -1,0 +1,50 @@
+set icons
+#set iconpath ~/.config/lf/icons
+
+set preview
+set drawbox
+set mouse
+set number
+set relativenumber
+set hidden
+set incsearch
+set ignorecase
+set smartcase
+
+set shell sh
+set shellopts '-eu'
+set ifs "\n"
+
+set previewer ~/.config/lf/preview.sh
+set cleaner ~/.config/lf/clean.sh
+
+# Кастомные кнопки
+map <enter> open
+map x cut
+map y copy
+map D delete
+map J bottom
+map K top
+
+# Git
+map gs :!git status<enter>
+map ga :!git add %f<enter>
+map gc :!git commit -v<enter>
+map gp :!git push<enter>
+map gi :!git init<enter>
+
+cmd open ${{
+  case "$(file --mime-type -Lb "$f")" in
+    text/*) nvim "$f" ;;
+    image/*) imv "$f" ;;
+    video/*) mpv "$f" ;;
+    aplication/pdf) zathura "$f" ;;
+    *) xdg-open "$f" ;;
+  esac
+}}
+
+cmd git-root ${{
+  if git -C "$f" rev-parse 2>/dev/null; then
+    echo ""
+  fi
+}}
